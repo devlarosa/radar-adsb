@@ -11,6 +11,7 @@ services:
     network_mode: host
     restart: unless-stopped
     volumes:
+      - /etc/localtime:/etc/localtime:ro
       - /run/readsb:/run/readsb:ro
       - ./config.local.json:/app/config.local.json:ro
       - ./datos:/app/datos
