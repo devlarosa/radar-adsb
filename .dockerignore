@@ -1,0 +1,7 @@
+.git
+datos
+config.local.json
+__pycache__
+*.zip
+cities*.txt
+.claude

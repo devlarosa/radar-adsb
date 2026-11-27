@@ -1,0 +1,16 @@
+# Radar ADS-B en Docker:   docker compose up -d --build   ->  http://<máquina>:8090
+# - Lee /run/readsb/aircraft.json del readsb de la máquina (solo lectura).
+# - config.local.json (posición de la antena, ntfy) y datos/ se quedan fuera de la imagen, en esta carpeta.
+# - Red del anfitrión: mismo puerto y mismo comportamiento que el servicio de systemd.
+# Tras cambiar el código:  docker compose up -d --build
+services:
+  radar-adsb:
+    build: .
+    image: radar-adsb:local
+    container_name: radar-adsb
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /run/readsb:/run/readsb:ro
+      - ./config.local.json:/app/config.local.json:ro
+      - ./datos:/app/datos
